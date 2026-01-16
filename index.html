@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern weather app to check current weather conditions for any location">
+    <title>Weather App - Current Weather Conditions</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="app-title">
+                <svg class="weather-icon-header" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                Weather App
+            </h1>
+            <p class="app-subtitle">Get real-time weather information for any location</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-container">
+            <form id="weather-form" class="search-form" aria-label="Weather search form">
+                <div class="input-wrapper">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="location-input" 
+                        class="location-input"
+                        placeholder="Enter city name (e.g., London, New York)"
+                        required
+                        autocomplete="off"
+                        aria-label="Location search"
+                    >
+                </div>
+                <button type="submit" id="submit-btn" class="submit-btn">
+                    <span class="btn-text">Get Weather</span>
+                    <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading hidden" aria-live="polite" aria-label="Loading weather data">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message hidden" role="alert" aria-live="assertive">
+            <svg class="error-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            <p id="error-text"></p>
+        </div>
+
+        <!-- Weather Display Section -->
+        <div id="weather-display" class="weather-display hidden" aria-live="polite">
+            <div class="weather-card">
+                <!-- Location Info -->
+                <div class="location-info">
+                    <h2 id="city-name" class="city-name"></h2>
+                    <p id="country-name" class="country-name"></p>
+                    <p id="date-time" class="date-time"></p>
+                </div>
+
+                <!-- Main Weather Info -->
+                <div class="main-weather">
+                    <div class="weather-icon-container">
+                        <img id="weather-icon" class="weather-icon" src="" alt="Weather icon">
+                    </div>
+                    <div class="temperature-container">
+                        <h3 id="temperature" class="temperature"></h3>
+                        <div class="temp-unit-toggle">
+                            <button id="celsius-btn" class="unit-btn active" aria-label="Show temperature in Celsius">°C</button>
+                            <button id="fahrenheit-btn" class="unit-btn" aria-label="Show temperature in Fahrenheit">°F</button>
+                        </div>
+                    </div>
+                    <p id="weather-description" class="weather-description"></p>
+                </div>
+
+                <!-- Additional Weather Details -->
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <svg class="detail-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                        <div class="detail-content">
+                            <p class="detail-label">Feels Like</p>
+                            <p id="feels-like" class="detail-value"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg class="detail-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        <div class="detail-content">
+                            <p class="detail-label">Humidity</p>
+                            <p id="humidity" class="detail-value"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg class="detail-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                        </svg>
+                        <div class="detail-content">
+                            <p class="detail-label">Wind Speed</p>
+                            <p id="wind-speed" class="detail-value"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg class="detail-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/>
+                        </svg>
+                        <div class="detail-content">
+                            <p class="detail-label">Pressure</p>
+                            <p id="pressure" class="detail-value"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg class="detail-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        <div class="detail-content">
+                            <p class="detail-label">Visibility</p>
+                            <p id="visibility" class="detail-value"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg class="detail-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-3 3"/>
+                        </svg>
+                        <div class="detail-content">
+                            <p class="detail-label">Min / Max</p>
+                            <p id="min-max-temp" class="detail-value"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap API</a></p>
+            <p class="footer-note">Please ensure you have a valid API key configured</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
